@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SVault TUI
+Comment=100% Keyboard-Only Offline Knowledge Vault & Factbook Terminal Interface
+Exec=svault tui --theme omarchy
+Terminal=true
+Categories=Utility;ConsoleOnly;Education;
+Keywords=factbook;wiki;offline;tui;omarchy;

@@ -1,0 +1,29 @@
+# Maintainer: macncrash <https://github.com/macncrash/svault>
+pkgname=svault
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Air-gap-first offline knowledge vault, ternary triple graph, CIA Factbook/Globe/Maps workstation & MCP server"
+arch=('x86_64' 'aarch64')
+url="https://github.com/macncrash/svault"
+license=('MIT' 'Apache-2.0')
+depends=('gcc-libs')
+makedepends=('rust' 'cargo' 'nodejs' 'npm')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "$srcdir/$pkgname-$pkgver"
+  (cd ui && npm ci && npm run build)
+  cargo build --release --locked --bin svault
+}
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+  install -Dm755 target/release/svault "$pkgdir/usr/bin/svault"
+  install -Dm644 packaging/omarchy/svault.desktop "$pkgdir/usr/share/applications/svault.desktop"
+  install -Dm644 packaging/omarchy/svault-tui.desktop "$pkgdir/usr/share/applications/svault-tui.desktop"
+  install -Dm644 packaging/omarchy/svault.service "$pkgdir/usr/lib/systemd/user/svault.service"
+  install -Dm644 CREDITS.md "$pkgdir/usr/share/doc/$pkgname/CREDITS.md"
+  install -Dm644 NOTICE.md "$pkgdir/usr/share/doc/$pkgname/NOTICE.md"
+  install -Dm644 PACK_FORMAT.md "$pkgdir/usr/share/doc/$pkgname/PACK_FORMAT.md"
+}

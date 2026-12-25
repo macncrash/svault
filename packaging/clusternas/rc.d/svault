@@ -1,0 +1,21 @@
+#!/bin/sh
+# PROVIDE: svault
+# REQUIRE: NETWORKING
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name="svault"
+rcvar="svault_enable"
+
+load_rc_config $name
+: ${svault_enable:="NO"}
+: ${svault_data_dir:="/tank/apps/svault"}
+: ${svault_bind:="127.0.0.1:7480"}
+: ${svault_theme:="titanium"}
+
+pidfile="/var/run/${name}.pid"
+command="/usr/sbin/daemon"
+command_args="-P ${pidfile} -r -f /usr/local/bin/svault serve --bind ${svault_bind} --data-dir ${svault_data_dir} --theme ${svault_theme}"
+
+run_rc_command "$1"

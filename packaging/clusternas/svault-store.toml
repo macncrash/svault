@@ -1,0 +1,21 @@
+# ClusterNAS Declarative App Store Drop-In for SVault
+# Install into /usr/local/etc/clusternas/app-stores/svault.toml or merge into apps/catalog.toml
+store_name = "SVault Knowledge Vault (FreeBSD Native)"
+
+[[apps]]
+id = "svault"
+name = "SVault Offline Knowledge Vault & Factbook"
+category = "Developer & Git"
+license = "MIT"
+requires_internet = false
+proxy_id = "svault"
+ports = [7480]
+storage_paths = ["/tank/apps/svault", "/tank/svault-packs"]
+permissions = [
+  "Air-gapped by default (zero outbound internet without explicit ceiling)",
+  "Read/write ZFS dataset /tank/apps/svault",
+  "Read-only knowledge packs /tank/svault-packs",
+  "Auth Proxy /app/svault/ -> loopback :7480",
+  "Native MCP JSON-RPC 2.0 endpoint POST /mcp"
+]
+jail_capable = true

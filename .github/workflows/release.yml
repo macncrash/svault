@@ -1,0 +1,71 @@
+name: Release SVault
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+          - os: macos-14
+            target: aarch64-apple-darwin
+          - os: macos-13
+            target: x86_64-apple-darwin
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build Captured Web UI
+        working-directory: ui
+        run: npm ci && npm run build
+      - name: Run Rust Tests
+        run: cargo test --workspace
+      - name: Build Release Binary
+        run: cargo build --release --bin svault
+      - name: Package Archive
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME:-v0.1.0}"
+          mkdir -p dist
+          if [[ "${{ matrix.os }}" == "windows-latest" ]]; then
+            cp target/release/svault.exe dist/
+            (cd dist && 7z a "svault-${TAG}-${{ matrix.target }}.zip" svault.exe)
+          else
+            cp target/release/svault dist/
+            (cd dist && tar -czf "svault-${TAG}-${{ matrix.target }}.tar.gz" svault)
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: svault-${{ matrix.target }}
+          path: dist/svault-*
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Generate SHA256SUMS
+        working-directory: artifacts
+        run: sha256sum svault-* > SHA256SUMS
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*

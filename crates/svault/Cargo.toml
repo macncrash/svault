@@ -1,0 +1,28 @@
+[package]
+name = "svault"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "svault"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+clap.workspace = true
+http.workspace = true
+mime_guess.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+subtle.workspace = true
+svault-core = { path = "../svault-core" }
+svault-engine = { path = "../svault-engine" }
+svault-net = { path = "../svault-net" }
+svault-ui = { path = "../svault-ui" }
+tokio.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true

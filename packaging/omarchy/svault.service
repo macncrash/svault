@@ -1,0 +1,18 @@
+[Unit]
+Description=SVault Offline Knowledge Vault & MCP Server (Air-Gapped Default)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/svault serve --bind 127.0.0.1:7480 --theme omarchy --data-dir %h/.local/share/svault
+Restart=on-failure
+RestartSec=3
+
+# Air-gap default at kernel level: loopback ONLY (127.0.0.1/32 excludes 127.0.0.53 stub DNS!)
+IPAddressDeny=any
+IPAddressAllow=127.0.0.1/32 ::1/128
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=default.target

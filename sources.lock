@@ -1,0 +1,39 @@
+# SVault Pinned Source Lockfile (sources.lock)
+# Records exact versions, retrieval dates, licenses, and hashes for built-in seed datasets
+# and optional official packs. User/third-party packs add their own entries in manifest.json.
+
+schema = "svault-sources-lock/1"
+updated = "2026-12-22"
+
+[[sources]]
+id = "builtin-world-factbook-seed"
+name = "SVault Built-in World Factbook Reference Seed"
+kind = "factbook"
+version = "2026.12.22"
+as_of = "2026-12-22"
+license = "Public-Domain"
+attribution = "Clean-room structured reference baseline (geopolitical overview, ISO/GEC crosswalk, power/emergency metadata)"
+trust = "pinned"
+bundled = true
+
+[[sources]]
+id = "builtin-field-playbooks-seed"
+name = "SVault Built-in Field Playbooks, Cards & Radio Reference"
+kind = "playbooks"
+version = "2026.12.22"
+as_of = "2026-12-22"
+license = "MIT OR Apache-2.0"
+attribution = "Clean-room action cards and NOAA/ARES receive-only frequency reference"
+trust = "pinned"
+bundled = true
+
+[[sources]]
+id = "builtin-world-geo-seed"
+name = "SVault Embedded World Coastlines & Strategic POIs"
+kind = "geo"
+version = "2026.12.22"
+as_of = "2026-12-22"
+license = "Public-Domain"
+attribution = "Simplified Natural Earth-compatible world vector outlines and reference chokepoints"
+trust = "pinned"
+bundled = true

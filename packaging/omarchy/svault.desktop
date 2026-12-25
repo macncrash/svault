@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SVault (Offline Knowledge Vault)
+Comment=Air-gap-first World Factbook, Offline Knowledge Graph, Pack Store & Local AI Workbench
+Exec=sh -c 'systemctl --user start svault.service 2>/dev/null || (svault serve --theme omarchy &); sleep 0.5; xdg-open http://127.0.0.1:7480'
+Terminal=false
+Categories=Utility;Education;Science;
+Keywords=factbook;wiki;offline;maps;globe;knowledge;graph;omarchy;

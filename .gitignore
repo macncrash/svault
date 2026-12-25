@@ -1,0 +1,29 @@
+# Build outputs
+/target/
+/dist/
+/ui/node_modules/
+/ui/dist/
+*.log
+
+# Local research symlinks (do not commit)
+/SHTF
+/Survival-Data
+/hacktricks-survival
+/offline-wiki
+/project-nomad
+/survival-station
+
+# Runtime data & private vaults
+/.svault-data/
+/vault/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.svb1
+secrets.enc
+secrets.json
+
+# OS artifacts
+.DS_Store
+Thumbs.db
